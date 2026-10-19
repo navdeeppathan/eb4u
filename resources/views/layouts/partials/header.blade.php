@@ -15,6 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-brandOrange-500 animate-pulse mr-1.5"></span> E-Bike Rental
             </a>
             <a href="{{ route('catalog.index', ['type' => 'accessory']) }}" class="hover:text-brandOrange-500 transition-colors py-1">Accessories</a>
+            <a href="{{ route('blogs.index') }}" class="hover:text-brandOrange-500 transition-colors py-1 {{ request()->routeIs('blogs.*') ? 'text-brandOrange-500 font-extrabold border-b-2 border-brandOrange-500' : '' }}">Blogs</a>
             <a href="{{ route('cms.about') }}" class="hover:text-brandOrange-500 transition-colors py-1">About</a>
         </nav>
 
@@ -125,7 +126,8 @@
             <a href="{{ route('home') }}" class="block py-2 text-white border-b border-darkBlack-800">Home</a>
             <a href="{{ route('catalog.index', ['tag' => 'sell']) }}" class="block py-2 text-white border-b border-darkBlack-800">Buy E-Bike</a>
             <a href="{{ route('catalog.index', ['tag' => 'rent']) }}" class="block py-2 text-brandOrange-500 font-extrabold border-b border-darkBlack-800">⚡ E-Bike Rental</a>
-            <a href="{{ route('catalog.index', ['type' => 'accessory']) }}" class="block py-2 text-white">Accessories</a>
+            <a href="{{ route('catalog.index', ['type' => 'accessory']) }}" class="block py-2 text-white border-b border-darkBlack-800">Accessories</a>
+            <a href="{{ route('blogs.index') }}" class="block py-2 text-white border-b border-darkBlack-800">Blogs & Guides</a>
             <a href="{{ route('cms.faqs') }}" class="block py-2 text-white border-b border-darkBlack-800">FAQs</a>
             <a href="{{ route('cms.contact') }}" class="block py-2 text-white">Contact Us</a>
         </nav>

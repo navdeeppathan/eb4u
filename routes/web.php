@@ -21,6 +21,11 @@ use App\Http\Controllers\Admin\AdminCmsController;
 use App\Http\Controllers\Admin\AdminPromotionController;
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminRentalLogController;
+use App\Http\Controllers\Admin\AdminAnalyticsController;
+use App\Http\Controllers\Admin\AdminBlogController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\SeoController;
+use App\Http\Controllers\MigrationHelperController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +56,19 @@ Route::get('/faqs', [CmsController::class, 'faqs'])->name('cms.faqs');
 Route::get('/contact', [CmsController::class, 'contact'])->name('cms.contact');
 Route::post('/contact', [CmsController::class, 'submitContact'])->name('cms.contact.submit');
 Route::get('/page/{slug}', [CmsController::class, 'showPage'])->name('cms.page');
+
+/*
+|--------------------------------------------------------------------------
+| Editorial Blog, RSS, SEO, GEO (llms.txt) & Safe Migration Routes
+|--------------------------------------------------------------------------
+*/
+Route::get('/fix-analytics-blogs-migration', [MigrationHelperController::class, 'fixAnalyticsAndBlogs'])->name('migration.fix_analytics_blogs');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/llms.txt', [SeoController::class, 'llmsTxt'])->name('seo.llms_txt');
+Route::get('/blogs/feed', [BlogController::class, 'feed'])->name('blogs.feed');
+Route::get('/blogs', [BlogController::class, 'index'])->name('blogs.index');
+Route::get('/blogs/{slug}', [BlogController::class, 'show'])->name('blogs.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -107,7 +125,15 @@ Route::middleware('auth')->prefix('customer')->as('customer.')->group(function (
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->as('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-    Route::get('/analytics', [AdminDashboardController::class, 'analyticsData'])->name('analytics');
+    Route::get('/dashboard-revenue-data', [AdminDashboardController::class, 'analyticsData'])->name('dashboard.revenue_data');
+    
+    /* Analytics & Visitors Telemetry */
+    Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics.index');
+    Route::get('/analytics/chart-data', [AdminAnalyticsController::class, 'chartData'])->name('analytics.chart_data');
+
+    /* Editorial & Blogs Management */
+    Route::resource('blogs', AdminBlogController::class)->except(['show']);
+    Route::post('/blogs/{blog}/toggle-status', [AdminBlogController::class, 'toggleStatus'])->name('blogs.toggle_status');
 
     Route::resource('products', AdminProductController::class);
     

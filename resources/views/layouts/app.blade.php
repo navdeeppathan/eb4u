@@ -6,6 +6,50 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'eb4u | UK Premium E-Bike Rental, Sales & Accessories')</title>
 
+    <!-- Site-wide JSON-LD Schema (Organization + WebSite) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "{{ url('/') }}#organization",
+          "name": "eb4u",
+          "url": "{{ url('/') }}",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "{{ asset('images/logo.webp') }}"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+44 20 7946 0912",
+            "contactType": "customer service",
+            "areaServed": "GB",
+            "availableLanguage": "English"
+          },
+          "sameAs": [
+            "https://www.facebook.com/eb4u",
+            "https://www.instagram.com/eb4u",
+            "https://www.linkedin.com/company/eb4u",
+            "https://x.com/eb4u"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{ url('/') }}#website",
+          "url": "{{ url('/') }}",
+          "name": "eb4u UK",
+          "description": "Premium E-Bike Rentals, Sales, and Accessories across London and the UK.",
+          "publisher": {
+            "@id": "{{ url('/') }}#organization"
+          }
+        }
+      ]
+    }
+    </script>
+
+    @yield('meta')
+
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

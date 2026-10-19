@@ -83,7 +83,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', async () => {
         try {
-            let res = await axios.get('{{ route("admin.analytics") }}');
+            let res = await axios.get('{{ route("admin.dashboard.revenue_data") }}');
             let data = res.data;
 
             const ctx = document.getElementById('revenueChart').getContext('2d');

@@ -31,6 +31,7 @@
         <div>
             <h4 class="text-xs font-black text-white uppercase tracking-wider mb-4 border-b border-darkBlack-800 pb-2">Customer Care</h4>
             <ul class="space-y-2 text-xs font-semibold text-slate-400">
+                <li><a href="{{ route('blogs.index') }}" class="hover:text-brandOrange-500 transition-colors text-white font-bold"><i class="fa-solid fa-newspaper text-brandOrange-500 mr-1.5"></i> Blogs & Guides</a></li>
                 <li><a href="{{ route('cms.faqs') }}" class="hover:text-brandOrange-500 transition-colors text-white font-bold"><i class="fa-solid fa-circle-question text-brandOrange-500 mr-1.5"></i> FAQs</a></li>
                 <li><a href="{{ route('cms.contact') }}" class="hover:text-brandOrange-500 transition-colors text-white font-bold"><i class="fa-solid fa-headset text-brandOrange-500 mr-1.5"></i> Contact Us</a></li>
                 <li><a href="{{ route('customer.dashboard') }}" class="hover:text-brandOrange-500 transition-colors">Account Dashboard</a></li>
@@ -45,6 +46,8 @@
             <ul class="space-y-2 text-xs font-semibold text-slate-400">
                 <li><a href="{{ route('cms.page', 'privacy-policy') }}" class="hover:text-brandOrange-500 transition-colors">Privacy Policy</a></li>
                 <li><a href="{{ route('cms.page', 'terms-and-conditions') }}" class="hover:text-brandOrange-500 transition-colors">Terms & Conditions</a></li>
+                <li><a href="{{ route('seo.sitemap') }}" target="_blank" class="hover:text-brandOrange-500 transition-colors">XML Sitemap</a></li>
+                <li><a href="{{ route('seo.llms_txt') }}" target="_blank" class="hover:text-brandOrange-500 transition-colors">LLMs Summary</a></li>
             </ul>
         </div>
 
@@ -54,10 +57,10 @@
     <div class="container mx-auto px-6 md:px-12 border-t border-darkBlack-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 font-medium">
         <p>&copy; {{ date('Y') }} eb4u Ltd. Registered in England & Wales. All rights reserved.</p>
         <div class="flex space-x-4 mt-4 md:mt-0">
-            <a href="#" class="hover:text-brandOrange-500 text-lg transition-colors"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#" class="hover:text-brandOrange-500 text-lg transition-colors"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="hover:text-brandOrange-500 text-lg transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" class="hover:text-brandOrange-500 text-lg transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.facebook.com/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/company/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         </div>
     </div>
 </footer>

@@ -124,6 +124,10 @@
                         <i class="fa-solid fa-chart-line text-sm w-5"></i>
                         <span>Dashboard</span>
                     </a>
+                    <a href="{{ route('admin.analytics.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.analytics.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
+                        <i class="fa-solid fa-chart-pie text-sm w-5"></i>
+                        <span>Analytics & Visitors</span>
+                    </a>
                     <a href="{{ route('admin.products.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.products.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
                         <i class="fa-solid fa-bicycle text-sm w-5"></i>
                         <span>Products & Rentals</span>
@@ -151,6 +155,10 @@
                     <a href="{{ route('admin.reviews.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.reviews.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
                         <i class="fa-solid fa-star text-sm w-5"></i>
                         <span>Review Moderation</span>
+                    </a>
+                    <a href="{{ route('admin.blogs.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.blogs.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
+                        <i class="fa-solid fa-newspaper text-sm w-5"></i>
+                        <span>Blogs & SEO Articles</span>
                     </a>
                     <a href="{{ route('admin.cms.banners') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.cms.banners*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
                         <i class="fa-solid fa-sliders text-sm w-5"></i>
