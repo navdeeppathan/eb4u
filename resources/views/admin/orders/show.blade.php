@@ -6,14 +6,14 @@
 <div class="max-w-5xl mx-auto space-y-6">
     
     <!-- Order Header Bar -->
-    <div class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
             <span class="text-xs text-textMuted font-bold uppercase">Order Reference</span>
-            <h1 class="font-grotesk text-2xl font-extrabold text-darkSlate-900">{{ $order->order_number }}</h1>
-            <p class="text-xs text-textSec">Customer: <strong>{{ $order->user->name ?? 'Guest' }}</strong> ({{ $order->user->email ?? 'N/A' }})</p>
+            <h1 class="font-grotesk text-xl sm:text-2xl font-extrabold text-darkSlate-900 break-all">{{ $order->order_number }}</h1>
+            <p class="text-xs text-textSec mt-0.5">Customer: <strong>{{ $order->user->name ?? 'Guest' }}</strong> ({{ $order->user->email ?? 'N/A' }})</p>
         </div>
 
-        <form action="{{ route('admin.orders.status', $order->id) }}" method="POST" class="flex items-center space-x-2">
+        <form action="{{ route('admin.orders.status', $order->id) }}" method="POST" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
             @csrf
             <select name="status" class="bg-[#f5f7fb] border border-borderLight rounded-xl p-2.5 text-xs font-bold text-darkSlate-900 focus:ring-2 focus:ring-brandOrange-500">
                 @if($order->type === 'rental')
@@ -38,7 +38,7 @@
                     <option value="cancelled" {{ $order->status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                 @endif
             </select>
-            <button type="submit" class="py-2.5 px-4 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl transition-colors">Update Status</button>
+            <button type="submit" class="py-2.5 px-4 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap">Update Status</button>
         </form>
     </div>
 

@@ -6,26 +6,26 @@
 <div class="space-y-8">
     
     <!-- Top Metric Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-black uppercase text-slate-400">Total Revenue Generated</span>
             <div class="text-2xl font-black text-slate-900 mt-1">£{{ number_format($totalSales, 2) }}</div>
             <div class="text-[11px] text-emerald-600 font-bold mt-2"><i class="fa-solid fa-arrow-trend-up mr-1"></i> Sales & Rental Income</div>
         </div>
 
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-black uppercase text-slate-400">Rental Income</span>
             <div class="text-2xl font-black text-purple-900 mt-1">£{{ number_format($rentalRevenue, 2) }}</div>
             <div class="text-[11px] text-purple-700 font-bold mt-2"><i class="fa-solid fa-calendar-check mr-1"></i> {{ $totalRentalsCount }} Total Rental Bookings</div>
         </div>
 
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-black uppercase text-slate-400">Active E-Bike Rentals</span>
             <div class="text-2xl font-black text-brand-600 mt-1">{{ $activeRentalsCount }}</div>
             <div class="text-[11px] text-slate-500 font-semibold mt-2">{{ $availableFleetCount }} Units Available for Rent</div>
         </div>
 
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-black uppercase text-slate-400">Maintenance & Fleet Alerts</span>
             <div class="text-2xl font-black text-amber-600 mt-1">{{ $maintenanceFleetCount }}</div>
             <div class="text-[11px] text-amber-700 font-bold mt-2"><i class="fa-solid fa-screwdriver-wrench mr-1"></i> Units Under Service</div>
@@ -33,7 +33,7 @@
     </div>
 
     <!-- Chart.js Revenue Trend -->
-    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs">
         <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-4">Monthly Sales & Rental Revenue (£)</h3>
         <div class="h-64">
             <canvas id="revenueChart"></canvas>
@@ -41,7 +41,7 @@
     </div>
 
     <!-- Recent Orders Table -->
-    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs">
         <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
             <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Recent Customer Orders</h3>
             <a href="{{ route('admin.orders.index') }}" class="text-xs font-bold text-emerald-700 hover:underline">View All Orders &rarr;</a>

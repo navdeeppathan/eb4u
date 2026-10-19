@@ -32,17 +32,17 @@
         </div>
 
         <!-- Search & Bulk Action -->
-        <div class="flex flex-wrap items-center space-x-3 w-full lg:w-auto">
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto">
             @if($activeTab === 'rental' && $expiringCount > 0)
-                <form action="{{ route('admin.orders.send_bulk_expiration_reminders') }}" method="POST" onsubmit="return confirm('Send rental expiration reminders (In-App Notification + Email) to all active and expiring renters?');">
+                <form action="{{ route('admin.orders.send_bulk_expiration_reminders') }}" method="POST" onsubmit="return confirm('Send rental expiration reminders (In-App Notification + Email) to all active and expiring renters?');" class="w-full sm:w-auto">
                     @csrf
-                    <button type="submit" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-2xl shadow-xs transition-all flex items-center gap-1.5 whitespace-nowrap">
+                    <button type="submit" class="w-full sm:w-auto px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-2xl shadow-xs transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-paper-plane"></i> Send Bulk Expiration Reminders ({{ $expiringCount }})
                     </button>
                 </form>
             @endif
 
-            <form action="{{ route('admin.orders.index') }}" method="GET" class="flex-1 lg:w-60">
+            <form action="{{ route('admin.orders.index') }}" method="GET" class="w-full sm:w-60">
                 <input type="hidden" name="type" value="{{ $activeTab }}">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Order #..." class="w-full bg-[#f5f7fb] border border-borderLight rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-darkSlate-900 focus:ring-2 focus:ring-brandOrange-500">
             </form>

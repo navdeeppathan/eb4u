@@ -3,7 +3,7 @@
 @section('title', 'Edit Product: ' . $product->name)
 
 @section('content')
-<div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+<div class="max-w-4xl mx-auto bg-white p-4 sm:p-6 md:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
     <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
         <div>
             <h2 class="text-lg font-black text-slate-900">Edit Product</h2>

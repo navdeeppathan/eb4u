@@ -9,14 +9,14 @@
 <div class="max-w-5xl mx-auto space-y-6" x-data="blogFormApp()">
 
     <!-- Header & Navigation -->
-    <div class="flex items-center justify-between pb-2">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-2">
         <div>
             <h1 class="text-xl font-black text-slate-900 flex items-center">
                 <i class="fa-solid fa-pen-nib text-brandOrange-500 mr-2.5"></i> Create New Article
             </h1>
             <p class="text-xs text-slate-500 mt-1">Compose high-authority content optimized for search algorithms and generative AI engines.</p>
         </div>
-        <a href="{{ route('admin.blogs.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+        <a href="{{ route('admin.blogs.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors whitespace-nowrap">
             &larr; Back to Articles
         </a>
     </div>
@@ -36,7 +36,7 @@
         @csrf
 
         <!-- Main Content Card -->
-        <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+        <div class="bg-white p-4 sm:p-6 md:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <h2 class="text-xs font-black uppercase tracking-wider text-slate-900 pb-3 border-b border-slate-100">
                 1. Core Article Information
             </h2>

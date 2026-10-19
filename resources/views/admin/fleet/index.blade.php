@@ -6,21 +6,21 @@
 <div class="space-y-6">
     
     <!-- Add Unit Modal Trigger & Stats -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-6 rounded-3xl border border-slate-200 shadow-xs gap-4">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs gap-4">
         <div>
             <h3 class="text-sm font-black text-slate-900 uppercase">Physical Fleet Inventory & GPS Telemetry</h3>
             <p class="text-xs text-slate-500">Track physical E-Bikes by Code, Serial Number, QR Code & Live GPS-Trace API Telemetry.</p>
         </div>
 
         <!-- Add Unit Form Toggle -->
-        <div x-data="{ showForm: false }">
-            <button @click="showForm = !showForm" class="py-2.5 px-5 bg-brand-600 hover:bg-brand-700 text-white font-black text-xs rounded-xl shadow-sm">
-                <i class="fa-solid fa-plus mr-1"></i> Register Physical Unit & GPS Tracker
+        <div x-data="{ showForm: false }" class="w-full sm:w-auto">
+            <button @click="showForm = !showForm" class="w-full sm:w-auto py-2.5 px-5 bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Register Physical Unit & GPS Tracker
             </button>
 
             <!-- Inline Form Modal -->
-            <div x-show="showForm" x-cloak class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-                <div class="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-4 text-xs">
+            <div x-show="showForm" x-cloak class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+                <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-4 text-xs" @click.outside="showForm = false">
                     <div class="flex justify-between items-center border-b pb-3">
                         <h3 class="font-black text-slate-900 uppercase">Register E-Bike Unit & GPS Tracker</h3>
                         <button @click="showForm = false" class="text-slate-400 hover:text-slate-600">&times;</button>

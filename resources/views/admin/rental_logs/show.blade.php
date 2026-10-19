@@ -6,20 +6,22 @@
 <div class="space-y-6" x-data="{ activeTab: 'rentals', showDamageModal: false, showMaintModal: false, showStatusModal: false, editDamageModal: false, selectedDamage: {} }">
 
     <!-- Top Navigation & Product Header Card -->
-    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
+    <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="flex items-start space-x-4">
-                <a href="{{ route('admin.rental_logs.index') }}" class="mt-1 w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-                <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-20 h-20 rounded-2xl object-cover border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-start gap-4">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <a href="{{ route('admin.rental_logs.index') }}" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors flex-shrink-0" title="Back to Logs">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-slate-200 shadow-sm flex-shrink-0">
+                </div>
                 <div>
                     <div class="flex items-center space-x-2">
                         <span class="px-2.5 py-0.5 rounded-full bg-brandOrange-50 text-brandOrange-600 text-[10px] font-black uppercase tracking-wider">Rental Product Report</span>
                         <span class="text-xs text-slate-400 font-bold">SKU: PROD-{{ $product->id }}</span>
                     </div>
-                    <h1 class="text-2xl font-black text-slate-900 mt-1">{{ $product->name }}</h1>
-                    <div class="flex flex-wrap items-center gap-4 mt-2 text-xs font-semibold text-slate-600">
+                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 mt-1 break-words">{{ $product->name }}</h1>
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mt-2 text-xs font-semibold text-slate-600">
                         <span><i class="fa-solid fa-tag text-brandOrange-500 mr-1"></i> Weekly Rate: <strong class="text-slate-900">£{{ number_format($product->rental_price_weekly ?? 0, 2) }}</strong></span>
                         <span><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> Deposit: <strong class="text-slate-900">£{{ number_format($product->rental_security_deposit ?? 250, 2) }}</strong></span>
                         @if($product->motor_specs)
@@ -30,16 +32,16 @@
             </div>
 
             <!-- Header Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2">
-                <button @click="showDamageModal = true" class="px-4 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-md transition-colors flex items-center space-x-1.5">
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                <button @click="showDamageModal = true" class="px-4 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-triangle-exclamation text-xs"></i>
                     <span>Log Damage & User Liability</span>
                 </button>
-                <button @click="showMaintModal = true" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-colors flex items-center space-x-1.5">
+                <button @click="showMaintModal = true" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-wrench text-xs"></i>
                     <span>Log Maintenance</span>
                 </button>
-                <button @click="showStatusModal = true" class="px-4 py-2.5 rounded-2xl bg-darkBlack-900 hover:bg-black text-white font-bold text-xs shadow-md transition-colors flex items-center space-x-1.5">
+                <button @click="showStatusModal = true" class="px-4 py-2.5 rounded-2xl bg-darkBlack-900 hover:bg-black text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-sliders text-xs"></i>
                     <span>Update Fleet Status</span>
                 </button>

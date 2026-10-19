@@ -106,84 +106,140 @@
 
     <div class="flex h-screen overflow-hidden">
         
+        <!-- Mobile Backdrop Overlay -->
+        <div x-show="sidebarOpen" 
+             x-transition:enter="transition-opacity ease-linear duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity ease-linear duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="sidebarOpen = false" 
+             class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"
+             x-cloak></div>
+
         <!-- Admin Sidebar (Black & Orange) -->
-        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-darkBlack-950 text-white transition-transform duration-300 md:static md:translate-x-0 flex flex-col justify-between border-r border-darkBlack-800 shadow-xl">
-            <div>
-                <!-- Brand Header -->
-                <div class="h-16 flex items-center justify-between px-6 bg-black border-b border-darkBlack-800">
-                    <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-2">
-                        <img src="{{ asset('images/logo.webp') }}" alt="Eb4u Logo" class="h-8 w-auto object-contain bg-white px-2 py-1 rounded-xl">
-                        <span class="text-xs uppercase tracking-widest text-brandOrange-500 font-extrabold">Admin</span>
-                    </a>
-                    <button @click="sidebarOpen = false" class="md:hidden text-slate-400 hover:text-white">&times;</button>
+        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" 
+               @keydown.escape.window="sidebarOpen = false"
+               class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-darkBlack-950 text-white transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 flex flex-col justify-between border-r border-darkBlack-800 shadow-2xl lg:shadow-none flex-shrink-0">
+            
+            <!-- Brand Header -->
+            <div class="h-16 flex items-center justify-between px-5 sm:px-6 bg-black border-b border-darkBlack-800 flex-shrink-0">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-2.5">
+                    <img src="{{ asset('images/logo.webp') }}" alt="Eb4u Logo" class="h-8 w-auto object-contain bg-white px-2 py-1 rounded-xl">
+                    <span class="text-xs uppercase tracking-widest text-brandOrange-500 font-extrabold">Admin Suite</span>
+                </a>
+                <button @click="sidebarOpen = false" class="lg:hidden w-8 h-8 rounded-xl bg-darkBlack-800 hover:bg-darkBlack-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Close Sidebar">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Navigation Links -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar px-3 sm:px-4 py-4 space-y-4">
+                
+                <!-- Overview -->
+                <div>
+                    <div class="px-3 pb-1.5 text-[10px] font-black uppercase tracking-wider text-slate-500">Overview</div>
+                    <div class="space-y-1 font-semibold text-xs text-slate-300">
+                        <a href="{{ route('admin.dashboard') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-chart-line text-sm w-5 text-center"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="{{ route('admin.analytics.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.analytics.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-chart-pie text-sm w-5 text-center"></i>
+                            <span>Analytics & Visitors</span>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Navigation Links -->
-                <nav class="px-4 py-6 space-y-1.5 font-semibold text-xs text-slate-300">
-                    <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-chart-line text-sm w-5"></i>
-                        <span>Dashboard</span>
-                    </a>
-                    <a href="{{ route('admin.analytics.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.analytics.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-chart-pie text-sm w-5"></i>
-                        <span>Analytics & Visitors</span>
-                    </a>
-                    <a href="{{ route('admin.products.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.products.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-bicycle text-sm w-5"></i>
-                        <span>Products & Rentals</span>
-                    </a>
-                    <a href="{{ route('admin.fleet.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.fleet.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-barcode text-sm w-5"></i>
-                        <span>Fleet Serial IDs</span>
-                    </a>
-                    <a href="{{ route('admin.rental_logs.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.rental_logs.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-clipboard-list text-sm w-5"></i>
-                        <span>Rental Products Logs</span>
-                    </a>
-                    <a href="{{ route('admin.orders.index', ['type' => 'rental']) }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.orders.*') && (request('type') == 'rental' || request('type') == '') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-clock-rotate-left text-sm w-5"></i>
-                        <span>Rental Orders</span>
-                    </a>
-                    <a href="{{ route('admin.orders.index', ['type' => 'purchase']) }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.orders.*') && request('type') == 'purchase' ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-cart-shopping text-sm w-5"></i>
-                        <span>Selling Orders</span>
-                    </a>
-                    <a href="{{ route('admin.promotions.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.promotions.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-ticket text-sm w-5"></i>
-                        <span>Promotions & Coupons</span>
-                    </a>
-                    <a href="{{ route('admin.reviews.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.reviews.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-star text-sm w-5"></i>
-                        <span>Review Moderation</span>
-                    </a>
-                    <a href="{{ route('admin.blogs.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.blogs.*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-newspaper text-sm w-5"></i>
-                        <span>Blogs & SEO Articles</span>
-                    </a>
-                    <a href="{{ route('admin.cms.banners') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.cms.banners*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-sliders text-sm w-5"></i>
-                        <span>CMS Banners</span>
-                    </a>
-                    <a href="{{ route('admin.cms.pages') }}" class="flex items-center space-x-3 px-4 py-3 rounded-2xl hover:bg-darkBlack-800 transition-colors {{ request()->routeIs('admin.cms.pages*') ? 'bg-brandOrange-500 text-white font-black' : '' }}">
-                        <i class="fa-solid fa-scale-balanced text-sm w-5"></i>
-                        <span>Terms & Store Policies</span>
-                    </a>
-                </nav>
+                <!-- Fleet & Inventory -->
+                <div>
+                    <div class="px-3 pb-1.5 text-[10px] font-black uppercase tracking-wider text-slate-500">Fleet & Rentals</div>
+                    <div class="space-y-1 font-semibold text-xs text-slate-300">
+                        <a href="{{ route('admin.products.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.products.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-bicycle text-sm w-5 text-center"></i>
+                            <span>Products & Catalog</span>
+                        </a>
+                        <a href="{{ route('admin.fleet.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.fleet.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-barcode text-sm w-5 text-center"></i>
+                            <span>Fleet Serial IDs</span>
+                        </a>
+                        <a href="{{ route('admin.rental_logs.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.rental_logs.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-clipboard-list text-sm w-5 text-center"></i>
+                            <span>Rental Products Logs</span>
+                        </a>
+                        <a href="{{ route('admin.maintenance.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.maintenance.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-screwdriver-wrench text-sm w-5 text-center"></i>
+                            <span>Service & Maintenance</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Orders & Commerce -->
+                <div>
+                    <div class="px-3 pb-1.5 text-[10px] font-black uppercase tracking-wider text-slate-500">Orders & Sales</div>
+                    <div class="space-y-1 font-semibold text-xs text-slate-300">
+                        <a href="{{ route('admin.orders.index', ['type' => 'rental']) }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.orders.*') && (request('type') == 'rental' || request('type') == '') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-clock-rotate-left text-sm w-5 text-center"></i>
+                            <span>Rental Orders</span>
+                        </a>
+                        <a href="{{ route('admin.orders.index', ['type' => 'purchase']) }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.orders.*') && request('type') == 'purchase' ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-cart-shopping text-sm w-5 text-center"></i>
+                            <span>Selling Orders</span>
+                        </a>
+                        <a href="{{ route('admin.promotions.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.promotions.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-ticket text-sm w-5 text-center"></i>
+                            <span>Promotions & Coupons</span>
+                        </a>
+                        <a href="{{ route('admin.reviews.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.reviews.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-star text-sm w-5 text-center"></i>
+                            <span>Review Moderation</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Content & Site Config -->
+                <div>
+                    <div class="px-3 pb-1.5 text-[10px] font-black uppercase tracking-wider text-slate-500">Content & Settings</div>
+                    <div class="space-y-1 font-semibold text-xs text-slate-300">
+                        <a href="{{ route('admin.blogs.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.blogs.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-newspaper text-sm w-5 text-center"></i>
+                            <span>Blogs & SEO Articles</span>
+                        </a>
+                        <a href="{{ route('admin.cms.banners') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.cms.banners*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-sliders text-sm w-5 text-center"></i>
+                            <span>CMS Hero Banners</span>
+                        </a>
+                        <a href="{{ route('admin.cms.faqs') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.cms.faqs*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-circle-question text-sm w-5 text-center"></i>
+                            <span>Customer FAQs</span>
+                        </a>
+                        <a href="{{ route('admin.cms.pages') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.cms.pages*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-scale-balanced text-sm w-5 text-center"></i>
+                            <span>Terms & Store Policies</span>
+                        </a>
+                        <a href="{{ route('admin.settings.index') }}" @click="sidebarOpen = false" class="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl hover:bg-darkBlack-800 hover:text-white transition-colors {{ request()->routeIs('admin.settings.*') ? 'bg-brandOrange-500 text-white font-black shadow-md shadow-brandOrange-500/20' : '' }}">
+                            <i class="fa-solid fa-gear text-sm w-5 text-center"></i>
+                            <span>Store & Rental Settings</span>
+                        </a>
+                    </div>
+                </div>
+
             </div>
 
             <!-- Footer User Action -->
-            <div class="p-4 border-t border-darkBlack-800 bg-black">
+            <div class="p-4 border-t border-darkBlack-800 bg-black flex-shrink-0">
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-3">
-                        <img src="{{ auth()->user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80' }}" class="w-8 h-8 rounded-full border border-brandOrange-500 object-cover">
-                        <div>
-                            <span class="block text-xs font-bold text-white truncate max-w-[100px]">{{ auth()->user()->name }}</span>
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <img src="{{ auth()->user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80' }}" class="w-8 h-8 rounded-full border border-brandOrange-500 object-cover flex-shrink-0">
+                        <div class="min-w-0">
+                            <span class="block text-xs font-bold text-white truncate max-w-[110px]">{{ auth()->user()->name }}</span>
                             <span class="block text-[10px] text-brandOrange-500 font-extrabold uppercase">Super Admin</span>
                         </div>
                     </div>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
-                        <button type="submit" class="text-slate-400 hover:text-rose-500 text-xs p-1" title="Sign Out">
+                        <button type="submit" class="text-slate-400 hover:text-rose-500 text-xs p-1.5 rounded-lg hover:bg-darkBlack-800 transition-colors" title="Sign Out">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </form>
@@ -192,21 +248,27 @@
         </aside>
 
         <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col overflow-y-auto">
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
             <!-- Top Admin Header Bar -->
-            <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-                <div class="flex items-center space-x-4">
-                    <button @click="sidebarOpen = true" class="md:hidden text-slate-600 text-lg"><i class="fa-solid fa-bars"></i></button>
-                    <h2 class="text-sm font-black text-slate-900 uppercase tracking-wider">@yield('title', 'Admin Dashboard')</h2>
+            <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs flex-shrink-0">
+                <div class="flex items-center space-x-3 min-w-0">
+                    <button @click="sidebarOpen = true" class="lg:hidden p-2 -ml-2 rounded-xl text-slate-700 hover:text-brandOrange-500 hover:bg-slate-100 transition-colors" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <h2 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wider truncate max-w-[200px] xs:max-w-xs sm:max-w-none">
+                        @yield('title', 'Admin Dashboard')
+                    </h2>
                 </div>
-                <div class="flex items-center space-x-4 text-xs font-semibold">
-                    <a href="{{ route('home') }}" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
-                        <i class="fa-solid fa-arrow-up-right-from-square text-brandOrange-500 mr-1.5"></i> Visit Live Storefront
+                <div class="flex items-center space-x-2 sm:space-x-3 text-xs font-semibold flex-shrink-0">
+                    <a href="{{ route('home') }}" target="_blank" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-brandOrange-500 mr-1.5 text-xs"></i>
+                        <span class="hidden sm:inline">Visit Live Storefront</span>
+                        <span class="sm:hidden">Store</span>
                     </a>
                 </div>
             </header>
 
-            <main class="p-6 md:p-8 flex-grow">
+            <main class="p-3.5 sm:p-6 lg:p-8 flex-grow overflow-y-auto overflow-x-hidden min-w-0">
                 @if(session('success'))
                     <script>
                         document.addEventListener('DOMContentLoaded', function() {

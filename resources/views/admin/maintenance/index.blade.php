@@ -6,19 +6,19 @@
 <div class="space-y-6">
     
     <!-- Add Maintenance Log Header -->
-    <div class="flex justify-between items-center bg-white p-6 rounded-3xl border border-slate-200 shadow-xs" x-data="{ showForm: false }">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xs gap-4" x-data="{ showForm: false }">
         <div>
             <h3 class="text-sm font-black text-slate-900 uppercase">Service & Repair Logs</h3>
             <p class="text-xs text-slate-500">Log service activities. Scheduling maintenance automatically blocks physical units from customer rental availability.</p>
         </div>
 
-        <button @click="showForm = !showForm" class="py-2.5 px-5 bg-amber-600 hover:bg-amber-700 text-white font-black text-xs rounded-xl shadow-sm">
-            <i class="fa-solid fa-plus mr-1"></i> Log Service / Repair
+        <button @click="showForm = !showForm" class="w-full sm:w-auto py-2.5 px-5 bg-amber-600 hover:bg-amber-700 text-white font-black text-xs rounded-xl shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-plus"></i> Log Service / Repair
         </button>
 
         <!-- Inline Modal -->
-        <div x-show="showForm" x-cloak class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 text-xs">
-            <div class="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+        <div x-show="showForm" x-cloak class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 text-xs">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-4" @click.outside="showForm = false">
                 <div class="flex justify-between items-center border-b pb-3">
                     <h3 class="font-black text-slate-900 uppercase">Schedule Maintenance Record</h3>
                     <button @click="showForm = false" class="text-slate-400 hover:text-slate-600">&times;</button>

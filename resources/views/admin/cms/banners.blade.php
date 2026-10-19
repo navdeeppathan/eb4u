@@ -6,7 +6,7 @@
 <div class="space-y-8 max-w-5xl mx-auto">
 
     <!-- Top Info & Banner Creation Card -->
-    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+    <div class="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
         <div class="flex justify-between items-center border-b border-slate-100 pb-4">
             <div>
                 <h3 class="text-base font-black text-slate-900 uppercase tracking-wider">Add Hero Banner Slide</h3>
@@ -82,7 +82,7 @@
     </div>
 
     <!-- Active Banners List -->
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-8 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-8 space-y-6">
         <div class="flex justify-between items-center border-b border-slate-100 pb-4">
             <h3 class="text-base font-black uppercase text-slate-900">Configured Banner Slides ({{ $banners->count() }})</h3>
             <span class="text-xs font-bold text-slate-400">Drag/Sort by Priority</span>
@@ -90,14 +90,14 @@
 
         <div class="space-y-4">
             @forelse($banners as $b)
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all hover:border-slate-300">
-                    <div class="flex items-center space-x-4">
-                        <img src="{{ $b->image ? (Str::startsWith($b->image, 'http') ? $b->image : asset($b->image)) : 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=800&auto=format&fit=crop&q=80' }}" class="w-24 h-16 object-cover rounded-xl border border-slate-200 flex-shrink-0 shadow-xs">
-                        <div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:border-slate-300">
+                    <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
+                        <img src="{{ $b->image ? (Str::startsWith($b->image, 'http') ? $b->image : asset($b->image)) : 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=800&auto=format&fit=crop&q=80' }}" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl border border-slate-200 flex-shrink-0 shadow-xs">
+                        <div class="min-w-0">
                             <span class="inline-block text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-brandOrange-50 text-brandOrange-600 border border-brandOrange-500/20 mb-1">
                                 {{ $b->badge ?? 'HOME HERO' }}
                             </span>
-                            <h4 class="text-sm font-black text-slate-900 leading-tight">{{ $b->title }}</h4>
+                            <h4 class="text-sm font-black text-slate-900 leading-tight truncate">{{ $b->title }}</h4>
                             <p class="text-xs text-slate-500 line-clamp-1 mt-0.5 font-medium">{{ $b->subtitle }}</p>
                         </div>
                     </div>

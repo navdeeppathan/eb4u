@@ -6,19 +6,19 @@
 <div class="space-y-6">
     
     <!-- Top Action & Search Bar -->
-    <div class="flex flex-col sm:flex-row justify-between items-center bg-white p-5 rounded-3xl border border-slate-200 shadow-xs gap-4">
-        <div class="flex items-center space-x-2 text-xs">
-            <a href="{{ route('admin.products.index') }}" class="px-3.5 py-2 rounded-xl font-bold {{ request('type') == '' ? 'bg-darkBlack-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">All Products</a>
-            <a href="{{ route('admin.products.index', ['type' => 'ebike']) }}" class="px-3.5 py-2 rounded-xl font-bold {{ request('type') == 'ebike' ? 'bg-brandOrange-500 text-white' : 'bg-brandOrange-50 text-brandOrange-600' }}">E-Bikes</a>
-            <a href="{{ route('admin.products.index', ['type' => 'accessory']) }}" class="px-3.5 py-2 rounded-xl font-bold {{ request('type') == 'accessory' ? 'bg-darkBlack-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">Accessories</a>
+    <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs gap-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+            <a href="{{ route('admin.products.index') }}" class="px-3.5 py-2 rounded-xl font-bold transition-all {{ request('type') == '' ? 'bg-darkBlack-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">All Products</a>
+            <a href="{{ route('admin.products.index', ['type' => 'ebike']) }}" class="px-3.5 py-2 rounded-xl font-bold transition-all {{ request('type') == 'ebike' ? 'bg-brandOrange-500 text-white' : 'bg-brandOrange-50 text-brandOrange-600 hover:bg-brandOrange-100' }}">E-Bikes</a>
+            <a href="{{ route('admin.products.index', ['type' => 'accessory']) }}" class="px-3.5 py-2 rounded-xl font-bold transition-all {{ request('type') == 'accessory' ? 'bg-darkBlack-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">Accessories</a>
         </div>
 
-        <div class="flex items-center space-x-3 w-full sm:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
             <form action="{{ route('admin.products.index') }}" method="GET" class="w-full sm:w-60">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Product Name..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Product Name..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brandOrange-500">
             </form>
 
-            <a href="{{ route('admin.products.create') }}" class="py-2.5 px-5 bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <a href="{{ route('admin.products.create') }}" class="py-2.5 px-5 bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
                 <i class="fa-solid fa-plus"></i> Add New Product
             </a>
         </div>
