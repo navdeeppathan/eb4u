@@ -102,7 +102,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center space-x-3 flex-shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 flex-shrink-0 w-full sm:w-auto">
                         <!-- Toggle Active Form -->
                         <form action="{{ route('admin.cms.banners.toggle', $b->id) }}" method="POST">
                             @csrf

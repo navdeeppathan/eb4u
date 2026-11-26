@@ -37,7 +37,7 @@
                             </select>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">E-Bike Unit Code</label>
                                 <input type="text" name="ebike_code" placeholder="EB-UNIT-1005" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono uppercase font-bold">
@@ -48,7 +48,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">Frame Size</label>
                                 <select name="frame_size" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-bold">
@@ -72,7 +72,7 @@
                             <h4 class="font-black text-brand-700 uppercase text-[10px] tracking-wider">
                                 <i class="fa-solid fa-location-crosshairs mr-1"></i> GPS-Trace Telematics Setup (Optional)
                             </h4>
-                            <div class="grid grid-cols-2 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block font-bold text-slate-700 mb-1">Tracker IMEI / Ident</label>
                                     <input type="text" name="gps_ident" placeholder="862684660123456" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono">
@@ -105,7 +105,7 @@
         <i class="fa-solid fa-hand-pointer text-brandOrange-500 animate-pulse"></i>
     </div>
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto w-full">
+        <div class="overflow-x-auto w-full custom-scrollbar">
             <table class="w-full text-left text-xs whitespace-nowrap min-w-[850px]">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                     <tr>

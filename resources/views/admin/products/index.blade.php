@@ -30,7 +30,7 @@
         <i class="fa-solid fa-hand-pointer text-brandOrange-500 animate-pulse"></i>
     </div>
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto w-full">
+        <div class="overflow-x-auto w-full custom-scrollbar">
             <table class="w-full text-left text-xs whitespace-nowrap min-w-[850px]">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                     <tr>

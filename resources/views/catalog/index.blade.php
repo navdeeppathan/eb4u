@@ -5,30 +5,32 @@
 @section('content')
 <!-- Breadcrumb -->
 <div class="border-b border-borderLight bg-[#edf1f8]">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-2 text-xs text-textMuted font-medium">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-xs text-textMuted font-medium overflow-x-auto whitespace-nowrap">
         <a href="{{ route('home') }}" class="hover:text-darkSlate-900 transition-colors">Home</a>
         <span>/</span>
         <span class="text-darkSlate-900 font-bold">Electric Bikes & Accessories</span>
     </div>
 </div>
 
-<div class="max-w-[1320px] mx-auto px-6 py-8" x-data="catalogApp()">
-    <div class="flex flex-col lg:flex-row gap-8 items-start">
+<div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8" x-data="catalogApp()">
+    <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
         
         <!-- Mobile Filter Toggle Button -->
-        <!-- <div class="lg:hidden w-full">
+        <div class="lg:hidden w-full">
             <button @click="mobileFilterOpen = !mobileFilterOpen" class="w-full py-3 px-4 bg-white border border-borderLight rounded-xl font-bold text-xs text-darkSlate-900 flex justify-between items-center shadow-xs">
                 <span><i class="fa-solid fa-sliders text-brandOrange-500 mr-2"></i> Filter Products</span>
                 <i class="fa-solid" :class="mobileFilterOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
             </button>
-        </div> -->
+        </div>
 
-        <!-- Sidebar Filters (Exact design from Testing Platform Products.dc.html) -->
+        <!-- Sidebar Filters -->
         <aside x-show="mobileFilterOpen || isDesktop" x-cloak class="w-full lg:w-60 flex-shrink-0 bg-white border border-borderLight rounded-2xl overflow-hidden shadow-xs">
-            <!-- <div class="p-4 border-b border-borderLight flex items-center justify-between">
+            <div class="p-4 border-b border-borderLight flex items-center justify-between lg:hidden">
                 <span class="font-grotesk text-sm font-bold text-darkSlate-900">Filters</span>
-                <button @click="resetFilters()" class="text-xs font-semibold text-brandOrange-500 hover:opacity-80">Clear all</button>
-            </div> -->
+                <button type="button" @click="mobileFilterOpen = false" class="text-xs font-semibold text-slate-500 hover:text-darkSlate-900">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
 
             <form @change="filterProducts()" id="filterForm">
                 <!-- Purpose Tag (Buy vs Rent) -->
@@ -73,10 +75,10 @@
         <!-- Main Product Area -->
         <div class="flex-grow min-w-0 w-full">
             <!-- Sort & Results Header -->
-            <div class="flex flex-wrap items-center justify-between mb-6 gap-4 bg-white p-4 rounded-2xl border border-borderLight shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3 sm:gap-4 bg-white p-3.5 sm:p-4 rounded-2xl border border-borderLight shadow-xs">
                 <div class="text-xs text-textSec">Showing <strong class="text-darkSlate-900 font-bold" x-text="count"></strong> products</div>
                 
-                <div class="flex items-center gap-3 text-xs">
+                <div class="flex items-center justify-between sm:justify-end gap-3 text-xs w-full sm:w-auto">
                     <span class="text-textSec font-medium">Sort:</span>
                     <select @change="filterProducts()" form="filterForm" name="sort" class="bg-[#f5f7fb] border border-borderLight rounded-xl p-2 font-bold text-darkSlate-900 focus:ring-2 focus:ring-brandOrange-500">
                         <option value="latest">Sort: Featured</option>

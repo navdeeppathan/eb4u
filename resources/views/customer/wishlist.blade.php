@@ -3,14 +3,14 @@
 @section('title', 'My Saved Wishlist | E-Bike 4 U')
 
 @section('content')
-<div class="bg-slate-900 text-white py-10 border-b border-slate-800">
-    <div class="container mx-auto px-4">
-        <h1 class="text-2xl font-black text-white"><i class="fa-solid fa-heart text-rose-500 mr-2"></i> My Wishlist</h1>
+<div class="bg-slate-900 text-white py-6 sm:py-10 border-b border-slate-800">
+    <div class="container mx-auto px-4 sm:px-6">
+        <h1 class="text-xl sm:text-2xl font-black text-white"><i class="fa-solid fa-heart text-rose-500 mr-2"></i> My Wishlist</h1>
     </div>
 </div>
 
-<div class="container mx-auto px-4 py-10">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="container mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         @forelse($wishlists as $w)
             <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
                 <div>

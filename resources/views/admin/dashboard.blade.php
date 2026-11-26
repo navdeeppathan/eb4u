@@ -47,8 +47,8 @@
             <a href="{{ route('admin.orders.index') }}" class="text-xs font-bold text-emerald-700 hover:underline">View All Orders &rarr;</a>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[600px] text-left text-xs">
+        <div class="overflow-x-auto w-full custom-scrollbar">
+            <table class="w-full min-w-[650px] text-left text-xs whitespace-nowrap">
                 <thead>
                     <tr class="text-slate-400 uppercase text-[10px] border-b border-slate-100">
                         <th class="pb-3">Order #</th>

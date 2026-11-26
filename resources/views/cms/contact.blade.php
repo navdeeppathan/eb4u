@@ -3,18 +3,18 @@
 @section('title', 'Contact Us | E-Bike 4 U London')
 
 @section('content')
-<div class="bg-slate-900 text-white py-12 border-b border-slate-800">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-        <h1 class="text-3xl font-black text-white">Get in Touch</h1>
+<div class="bg-slate-900 text-white py-8 sm:py-12 border-b border-slate-800">
+    <div class="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Get in Touch</h1>
         <p class="text-xs text-slate-400 mt-1">Our London store & customer support team are available 7 days a week.</p>
     </div>
 </div>
 
-<div class="container mx-auto px-4 py-12 max-w-4xl" x-data="{ sent: false, message: '' }">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-4xl" x-data="{ sent: false, message: '' }">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         
         <!-- Contact Info -->
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
             <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100">UK Store & Showroom</h3>
             
             <div class="space-y-4 text-xs text-slate-600">
@@ -50,7 +50,7 @@
         </div>
 
         <!-- Contact Form -->
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
             <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100">Send Us a Message</h3>
 
             <div x-show="sent" class="p-4 bg-emerald-50 text-emerald-800 text-xs rounded-2xl border border-emerald-200 font-bold" x-text="message"></div>

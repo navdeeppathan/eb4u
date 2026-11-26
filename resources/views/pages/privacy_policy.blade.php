@@ -8,22 +8,22 @@
 @else
 <!-- Breadcrumb -->
 <div class="border-b border-borderLight bg-[#edf1f8] text-xs">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-2 text-textMuted font-medium">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-textMuted font-medium overflow-x-auto whitespace-nowrap">
         <a href="{{ route('home') }}" class="hover:text-darkSlate-900 transition-colors">Home</a>
         <span>/</span>
         <span class="text-darkSlate-900 font-bold">Privacy Policy</span>
     </div>
 </div>
 
-<div class="max-w-[1000px] mx-auto px-6 py-12">
-    <div class="bg-white rounded-3xl border border-borderLight shadow-xs p-8 md:p-12 space-y-8">
+<div class="max-w-[1000px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="bg-white rounded-3xl border border-borderLight shadow-xs p-5 sm:p-8 md:p-12 space-y-8">
         
         <!-- Page Header -->
         <div class="border-b border-borderLight pb-6">
             <span class="bg-brandOrange-50 text-brandOrange-600 text-xs font-bold uppercase px-3.5 py-1.5 rounded-full border border-brandOrange-500/20">
                 UK GDPR & Data Protection Act 2018 Compliant
             </span>
-            <h1 class="font-grotesk text-3xl md:text-4xl font-extrabold text-darkSlate-900 mt-3 mb-2">Privacy Policy</h1>
+            <h1 class="font-grotesk text-2xl sm:text-3xl md:text-4xl font-extrabold text-darkSlate-900 mt-3 mb-2">Privacy Policy</h1>
             <p class="text-xs text-textMuted font-medium">Last updated: August 25, 2026 | Applies to all eb4u website visitors, buyers, and e-bike rental customers across the United Kingdom.</p>
         </div>
 

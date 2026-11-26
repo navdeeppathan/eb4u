@@ -3,14 +3,14 @@
 @section('title', 'Shopping Basket | Eb4u')
 
 @section('content')
-<div class="bg-darkBlack-950 text-white py-8 border-b border-darkBlack-800">
-    <div class="container mx-auto px-6 md:px-12">
-        <h1 class="text-2xl font-black text-white"><i class="fa-solid fa-basket-shopping text-brandOrange-500 mr-2"></i> Shopping Basket</h1>
+<div class="bg-darkBlack-950 text-white py-6 sm:py-8 border-b border-darkBlack-800">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12">
+        <h1 class="text-xl sm:text-2xl font-black text-white"><i class="fa-solid fa-basket-shopping text-brandOrange-500 mr-2"></i> Shopping Basket</h1>
     </div>
 </div>
 
-<div class="container mx-auto px-6 md:px-12 py-10" x-data="cartPageApp()">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<div class="container mx-auto px-4 sm:px-6 md:px-12 py-6 sm:py-10" x-data="cartPageApp()">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         
         <!-- Left: Cart Items Table -->
         <div class="lg:col-span-8 space-y-6">
@@ -34,9 +34,9 @@
 
                     <div class="divide-y divide-slate-100">
                         <template x-for="item in cartItems" :key="item.id">
-                            <div class="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                 <div class="flex items-center space-x-4 flex-1">
-                                    <img :src="item.image" class="w-20 h-20 object-cover rounded-2xl border border-slate-200 flex-shrink-0">
+                                    <img :src="item.image" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-2xl border border-slate-200 flex-shrink-0">
                                     <div>
                                         <h4 class="text-sm font-black text-slate-900" x-text="item.name"></h4>
                                         
@@ -49,7 +49,7 @@
                                     </div>
                                 </div>
 
-                                <div class="flex items-center justify-between w-full sm:w-auto space-x-6">
+                                <div class="flex items-center justify-between w-full sm:w-auto gap-4 sm:space-x-6 pt-3 sm:pt-0 border-t sm:border-0 border-slate-100">
                                     <div class="flex items-center border border-slate-200 rounded-xl bg-slate-50">
                                         <button @click="updateQty(item.id, item.quantity - 1)" class="px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-l-xl">-</button>
                                         <span class="px-3 text-xs font-black text-slate-900" x-text="item.quantity"></span>

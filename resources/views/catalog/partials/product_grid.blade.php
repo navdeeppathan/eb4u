@@ -1,4 +1,4 @@
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
     @forelse($products as $product)
         <div class="group bg-white rounded-2xl border border-borderLight overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div class="relative h-44 bg-gradient-to-br from-[#dde8f7] to-[#cddaf2] flex items-center justify-center overflow-hidden">

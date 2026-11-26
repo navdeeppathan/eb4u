@@ -127,11 +127,11 @@
 
 @section('content')
 
-<div class="bg-slate-50 min-h-screen py-8 md:py-14">
-    <div class="container mx-auto px-6 md:px-12 max-w-5xl space-y-8">
+<div class="bg-slate-50 min-h-screen py-6 sm:py-8 md:py-14">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12 max-w-5xl space-y-6 sm:space-y-8">
 
         <!-- Breadcrumbs -->
-        <nav class="flex items-center space-x-2 text-xs text-slate-500 font-medium">
+        <nav class="flex items-center space-x-2 text-xs text-slate-500 font-medium overflow-x-auto whitespace-nowrap">
             <a href="{{ route('home') }}" class="hover:text-brandOrange-500 transition-colors">Home</a>
             <span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></span>
             <a href="{{ route('blogs.index') }}" class="hover:text-brandOrange-500 transition-colors">Blog</a>
@@ -140,7 +140,7 @@
         </nav>
 
         <!-- Article Card Wrapper -->
-        <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden p-6 sm:p-10 md:p-12 space-y-8">
+        <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden p-4 sm:p-8 md:p-12 space-y-6 sm:space-y-8">
             
             <!-- Article Header & Semantic H1 -->
             <header class="space-y-4 border-b border-slate-100 pb-8">
@@ -333,7 +333,7 @@
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
                     @foreach($relatedPosts as $rel)
                         <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
                             <div>
@@ -417,6 +417,9 @@
         margin-bottom: 1.5rem;
         border-collapse: collapse;
         font-size: 0.875rem;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
     .article-content table th, .article-content table td {
         border: 1px solid #e2e8f0;

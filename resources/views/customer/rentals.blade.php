@@ -3,20 +3,20 @@
 @section('title', 'Manage E-Bike Rentals | eb4u')
 
 @section('content')
-<div class="bg-darkBlack-950 text-white py-10 border-b border-darkBlack-800">
-    <div class="container mx-auto px-6 md:px-12">
-        <h1 class="text-2xl font-black text-white"><i class="fa-solid fa-bicycle text-brandOrange-500 mr-2"></i> E-Bike Rental Management</h1>
+<div class="bg-darkBlack-950 text-white py-6 sm:py-10 border-b border-darkBlack-800">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12">
+        <h1 class="text-xl sm:text-2xl font-black text-white"><i class="fa-solid fa-bicycle text-brandOrange-500 mr-2"></i> E-Bike Rental Management</h1>
     </div>
 </div>
 
-<div class="container mx-auto px-6 md:px-12 py-10" x-data="customerRentalApp()">
+<div class="container mx-auto px-4 sm:px-6 md:px-12 py-6 sm:py-10" x-data="customerRentalApp()">
     
     <!-- Active Rentals Cards -->
     <div class="space-y-6 mb-12">
         <h2 class="text-base font-black uppercase tracking-wider text-slate-900">Active & Ongoing Rentals</h2>
 
         @forelse($activeRentals as $rental)
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 space-y-4 relative overflow-hidden">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-4 sm:p-6 space-y-4 relative overflow-hidden">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-2">
                     <div>
                         <span class="text-xs font-mono font-black text-slate-900">Order #{{ $rental->order_number }}</span>
@@ -37,9 +37,9 @@
                             </span>
                         @endif
                     </div>
-                    <div class="text-xs font-bold text-slate-700 space-x-2">
+                    <div class="text-xs font-bold text-slate-700 flex flex-wrap items-center gap-1.5 sm:space-x-2">
                         <span>Start: <strong class="text-slate-900">{{ $rental->rental_start_date ? $rental->rental_start_date->format('d M Y') : 'N/A' }}</strong></span>
-                        <span>•</span>
+                        <span class="hidden sm:inline">•</span>
                         <span class="bg-brandOrange-50 text-brandOrange-700 px-3 py-1 rounded-full border border-brandOrange-200">
                             Return Expire Date: <strong>{{ $rental->rental_end_date ? $rental->rental_end_date->format('d M Y') : 'N/A' }}</strong>
                         </span>
@@ -78,19 +78,19 @@
                 </div>
 
                 <!-- Financial Status -->
-                <div class="flex flex-wrap justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
                     <div>
                         <span class="text-slate-600">Total Rental Cost: <strong class="text-slate-900">£{{ number_format($rental->total_amount, 2) }}</strong></span>
-                        <span class="mx-2">|</span>
-                        <span class="text-emerald-700 font-bold">Paid Online: <strong>£{{ number_format($rental->advance_amount, 2) }}</strong></span>
+                        <span class="mx-2 hidden sm:inline">|</span>
+                        <span class="text-emerald-700 font-bold block sm:inline mt-1 sm:mt-0">Paid Online: <strong>£{{ number_format($rental->advance_amount, 2) }}</strong></span>
                     </div>
 
                     <!-- Action Buttons -->
-                    <div class="flex space-x-2 mt-2 sm:mt-0">
-                        <button @click="openExtendModal({{ $rental->id }}, '{{ $rental->order_number }}')" class="px-4 py-2.5 bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-black rounded-xl text-xs shadow-md transition-colors cursor-pointer">
+                    <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                        <button @click="openExtendModal({{ $rental->id }}, '{{ $rental->order_number }}')" class="flex-1 sm:flex-none px-4 py-2.5 bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-black rounded-xl text-xs shadow-md transition-colors cursor-pointer text-center">
                             <i class="fa-solid fa-calendar-plus mr-1"></i> Extend Rental
                         </button>
-                        <button @click="requestReturn({{ $rental->id }})" class="px-4 py-2.5 bg-darkBlack-950 hover:bg-black text-white font-black rounded-xl text-xs shadow-md transition-colors cursor-pointer">
+                        <button @click="requestReturn({{ $rental->id }})" class="flex-1 sm:flex-none px-4 py-2.5 bg-darkBlack-950 hover:bg-black text-white font-black rounded-xl text-xs shadow-md transition-colors cursor-pointer text-center">
                             <i class="fa-solid fa-rotate-left mr-1"></i> Request Return
                         </button>
                     </div>
@@ -104,11 +104,11 @@
     </div>
 
     <!-- Rental History Table -->
-    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+    <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm">
         <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider mb-6 pb-3 border-b border-slate-200">Completed & Returned Rental History</h3>
         
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[600px] text-left text-xs">
+        <div class="overflow-x-auto w-full custom-scrollbar">
+            <table class="w-full min-w-[650px] text-left text-xs whitespace-nowrap">
                 <thead>
                     <tr class="text-slate-400 uppercase text-[10px] border-b border-slate-200">
                         <th class="pb-3">Order #</th>

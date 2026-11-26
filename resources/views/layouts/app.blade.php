@@ -117,22 +117,36 @@
     
     <style>
         [x-cloak] { display: none !important; }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            min-width: 0;
+        }
         body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #0f172a; }
         .swal2-popup { font-family: 'Poppins', sans-serif !important; border-radius: 1.5rem !important; }
         
         /* Responsive Table Custom Horizontal Scrollbar */
-        .overflow-x-auto::-webkit-scrollbar {
-            height: 6px;
+        .overflow-x-auto,
+        .custom-scrollbar {
+            -webkit-overflow-scrolling: touch;
         }
-        .overflow-x-auto::-webkit-scrollbar-track {
+        .overflow-x-auto::-webkit-scrollbar,
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .overflow-x-auto::-webkit-scrollbar-track,
+        .custom-scrollbar::-webkit-scrollbar-track {
             background: #e2e8f0;
             border-radius: 8px;
         }
-        .overflow-x-auto::-webkit-scrollbar-thumb {
+        .overflow-x-auto::-webkit-scrollbar-thumb,
+        .custom-scrollbar::-webkit-scrollbar-thumb {
             background: #f24e00;
             border-radius: 8px;
         }
-        .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+        .overflow-x-auto::-webkit-scrollbar-thumb:hover,
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #d94100;
         }
     </style>
@@ -140,13 +154,13 @@
 <body class="flex flex-col min-h-full font-sans antialiased" x-data="cartApp()">
 
     <!-- Top Announcement Bar (Black & Orange - Fully Responsive) -->
-    <div class="bg-darkBlack-950 text-white text-xs py-2.5 px-4 md:px-12 z-50 border-b border-darkBlack-800">
+    <div class="bg-darkBlack-950 text-white text-xs py-2 sm:py-2.5 px-3 sm:px-6 md:px-12 z-50 border-b border-darkBlack-800">
         <div class="container mx-auto flex items-center justify-between">
             
             <!-- Mobile View -->
-            <div class="flex sm:hidden w-full justify-between items-center text-[10px] font-medium">
-                <span class="truncate pr-2"><i class="fa-solid fa-store text-brandOrange-500 mr-1"></i> Store Pickup: {{ \App\Models\SystemSetting::get('store_address', 'Near, 103 Inwood Rd, Hounslow TW3 1XA') }}</span>
-                <a href="tel:+442079460912" class="whitespace-nowrap text-brandOrange-400 font-bold hover:underline">
+            <div class="flex sm:hidden w-full justify-between items-center text-[10px] font-medium gap-2">
+                <span class="truncate pr-1"><i class="fa-solid fa-store text-brandOrange-500 mr-1"></i> Store: {{ \App\Models\SystemSetting::get('store_address', 'Near, 103 Inwood Rd, Hounslow TW3 1XA') }}</span>
+                <a href="tel:+442079460912" class="whitespace-nowrap text-brandOrange-400 font-bold hover:underline shrink-0">
                     <i class="fa-solid fa-phone mr-1"></i> +44 20 7946 0912
                 </a>
             </div>
@@ -173,7 +187,7 @@
     @include('layouts.partials.header')
 
     <!-- Flash Messages Container -->
-    <div class="container mx-auto px-6 md:px-12 mt-4">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12 mt-4">
         @if(session('success'))
             <script>
                 document.addEventListener('DOMContentLoaded', function() {

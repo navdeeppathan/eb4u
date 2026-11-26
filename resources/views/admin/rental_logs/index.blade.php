@@ -11,7 +11,7 @@
             <h1 class="text-2xl font-black text-slate-900 tracking-tight">Rental Products Logs & Reports</h1>
             <p class="text-xs text-slate-500 mt-1">Manage rental product histories, operational statuses, revenue earnings, shop repair expenses, and customer damage liabilities.</p>
         </div>
-        <div class="flex items-center space-x-3">
+        <div class="flex flex-wrap items-center gap-2.5">
             <a href="{{ route('admin.fleet.index') }}" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors">
                 <i class="fa-solid fa-barcode mr-1.5"></i> Manage Fleet Serials
             </a>
@@ -135,7 +135,7 @@
                     @forelse($products as $product)
                         <tr class="hover:bg-slate-50/70 transition-colors">
                             <td class="p-4">
-                                <div class="flex items-center space-x-3">
+                                <div class="flex flex-wrap items-center gap-2.5">
                                     <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}" class="w-12 h-12 rounded-2xl object-cover border border-slate-200">
                                     <div>
                                         <a href="{{ route('admin.rental_logs.show', $product->id) }}" class="font-bold text-slate-900 hover:text-brandOrange-500 transition-colors line-clamp-1">

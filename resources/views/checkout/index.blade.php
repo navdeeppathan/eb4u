@@ -3,15 +3,16 @@
 @section('title', 'Cart & Secure Checkout | eb4u')
 
 @section('content')
+<!-- Breadcrumb -->
 <div class="border-b border-borderLight bg-[#edf1f8] text-xs">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-2 text-textMuted font-medium">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-textMuted font-medium overflow-x-auto whitespace-nowrap">
         <a href="{{ route('home') }}" class="hover:text-darkSlate-900">Home</a>
         <span>/</span>
         <span class="text-darkSlate-900 font-bold">Secure Checkout</span>
     </div>
 </div>
 
-<div class="max-w-[1100px] mx-auto px-6 py-10" x-data="checkoutApp()">
+<div class="max-w-[1100px] mx-auto px-4 sm:px-6 py-6 sm:py-10" x-data="checkoutApp()">
     <form @submit.prevent="submitOrder()" id="checkoutForm" enctype="multipart/form-data">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
@@ -19,7 +20,7 @@
             <div class="lg:col-span-8 space-y-6">
                 
                 <!-- Step Indicator Bar -->
-                <div class="bg-white p-4 rounded-2xl border border-borderLight shadow-xs flex justify-between text-xs font-bold gap-2 overflow-x-auto">
+                <div class="bg-white p-3 sm:p-4 rounded-2xl border border-borderLight shadow-xs flex justify-between text-xs font-bold gap-2 overflow-x-auto custom-scrollbar">
                     <div :class="step >= 1 ? 'text-darkSlate-900' : 'text-textMuted'" class="flex items-center space-x-1.5 whitespace-nowrap">
                         <span class="w-6 h-6 rounded-full flex items-center justify-center font-grotesk font-extrabold text-xs" :class="step >= 1 ? 'bg-brandOrange-500 text-white' : 'bg-slate-200 text-slate-500'">1</span>
                         <span>Customer Info</span>
@@ -39,7 +40,7 @@
                 </div>
 
                 <!-- Step 1: Customer Details -->
-                <div x-show="step === 1" class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs space-y-4">
+                <div x-show="step === 1" class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs space-y-4">
                     <h3 class="font-grotesk text-sm font-bold text-darkSlate-900 uppercase tracking-wider pb-3 border-b border-borderLight">Step 1: Contact Details</h3>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -58,14 +59,14 @@
                     </div>
 
                     <div class="pt-4 flex justify-end">
-                        <button type="button" @click="step = 2" class="py-3 px-6 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-md transition-all">
+                        <button type="button" @click="step = 2" class="w-full sm:w-auto py-3 px-6 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-md transition-all text-center">
                             Continue to Fulfillment &rarr;
                         </button>
                     </div>
                 </div>
 
                 <!-- Step 2: Store Pickup Info -->
-                <div x-show="step === 2" class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs space-y-4">
+                <div x-show="step === 2" class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs space-y-4">
                     <h3 class="font-grotesk text-sm font-bold text-darkSlate-900 uppercase tracking-wider pb-3 border-b border-borderLight">Step 2: Store Pickup Location</h3>
 
                     <input type="hidden" name="fulfillment_type" value="pickup">
@@ -86,20 +87,20 @@
                         </div>
                     </div>
 
-                    <div class="pt-4 flex justify-between items-center">
-                        <button type="button" @click="step = 1" class="py-2.5 px-5 bg-[#f5f7fb] text-darkSlate-900 font-semibold text-xs rounded-xl border border-borderLight">Back</button>
-                        <button type="button" @click="step = 3" class="py-3 px-6 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-md transition-all">Next: Upload Verification Docs &rarr;</button>
+                    <div class="pt-4 flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                        <button type="button" @click="step = 1" class="py-2.5 px-5 bg-[#f5f7fb] text-darkSlate-900 font-semibold text-xs rounded-xl border border-borderLight text-center">Back</button>
+                        <button type="button" @click="step = 3" class="py-3 px-6 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-md transition-all text-center">Next: Upload Verification Docs &rarr;</button>
                     </div>
                 </div>
 
                 <!-- Step 3: Verification Documents Upload -->
-                <div x-show="step === 3" class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs space-y-5">
-                    <div class="flex justify-between items-center pb-3 border-b border-borderLight">
+                <div x-show="step === 3" class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-borderLight gap-2">
                         <div>
                             <h3 class="font-grotesk text-sm font-bold text-darkSlate-900 uppercase tracking-wider">Step 3: Identity & Address Verification Documents</h3>
                             <p class="text-xs text-textMuted mt-0.5">Mandatory security check before payment authorization under UK rental regulations.</p>
                         </div>
-                        <span class="text-xs font-bold text-brandOrange-600 bg-brandOrange-50 px-2.5 py-1 rounded-full border border-brandOrange-500/20"><i class="fa-solid fa-shield-halved"></i> Official UK Verification</span>
+                        <span class="text-xs font-bold text-brandOrange-600 bg-brandOrange-50 px-2.5 py-1 rounded-full border border-brandOrange-500/20 w-fit"><i class="fa-solid fa-shield-halved"></i> Official UK Verification</span>
                     </div>
 
                     <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900 space-y-1">
@@ -158,10 +159,10 @@
                 </div>
 
                 <!-- Step 4: Payment & Order Finalization -->
-                <div x-show="step === 4" class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs space-y-6">
-                    <div class="flex justify-between items-center pb-3 border-b border-borderLight">
+                <div x-show="step === 4" class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-borderLight gap-2">
                         <h3 class="font-grotesk text-sm font-bold text-darkSlate-900 uppercase tracking-wider">Step 4: Payment Method & Finalization</h3>
-                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-shield-check"></i> Instant Approval</span>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full w-fit"><i class="fa-solid fa-shield-check"></i> Instant Approval</span>
                     </div>
 
                     <input type="hidden" name="payment_type" value="full">
@@ -216,7 +217,7 @@
                     </div>
 
                     <!-- Pay at Store Notice Box -->
-                    <div x-show="paymentMethod === 'cash_on_pickup'" class="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl space-y-3 text-xs text-emerald-950">
+                    <div x-show="paymentMethod === 'cash_on_pickup'" class="bg-emerald-50 border border-emerald-200 p-4 sm:p-5 rounded-2xl space-y-3 text-xs text-emerald-950">
                         <div class="flex items-center gap-2 font-black text-sm text-emerald-900">
                             <i class="fa-solid fa-store text-emerald-600 text-lg"></i>
                             <span>Pay in Store / Cash on Pickup Selected</span>
@@ -230,9 +231,9 @@
                         </div>
                     </div>
 
-                    <div class="pt-4 flex justify-between items-center">
-                        <button type="button" @click="step = 3" class="py-2.5 px-5 bg-[#f5f7fb] text-darkSlate-900 font-semibold text-xs rounded-xl border border-borderLight">Back</button>
-                        <button type="submit" :disabled="submitting" class="py-3.5 px-7 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-lg transition-all flex items-center justify-center">
+                    <div class="pt-4 flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                        <button type="button" @click="step = 3" class="py-2.5 px-5 bg-[#f5f7fb] text-darkSlate-900 font-semibold text-xs rounded-xl border border-borderLight text-center">Back</button>
+                        <button type="submit" :disabled="submitting" class="py-3.5 px-7 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-lg transition-all flex items-center justify-center text-center">
                             <span x-show="!submitting && paymentMethod === 'card'"><i class="fa-solid fa-lock mr-2"></i> Confirm & Authorize Payment</span>
                             <span x-show="!submitting && paymentMethod === 'cash_on_pickup'"><i class="fa-solid fa-store mr-2"></i> Confirm Order (Pay at Store)</span>
                             <span x-show="submitting"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing Order...</span>
@@ -244,7 +245,7 @@
 
             <!-- Right: Summary Sidebar -->
             <div class="lg:col-span-4 space-y-6">
-                <div class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs space-y-4">
+                <div class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs space-y-4">
                     <h3 class="font-grotesk text-sm font-bold text-darkSlate-900 uppercase tracking-wider pb-3 border-b border-borderLight">Order Summary</h3>
 
                     <div class="space-y-3">

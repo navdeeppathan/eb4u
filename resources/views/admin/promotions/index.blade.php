@@ -9,7 +9,7 @@
         <h3 class="text-xs font-black uppercase text-slate-900">Create New Coupon Promo Code</h3>
         <form action="{{ route('admin.promotions.store') }}" method="POST" class="space-y-4 text-xs">
             @csrf
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Coupon Code</label>
                     <input type="text" name="code" placeholder="SAVE20" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono font-bold uppercase">
@@ -41,8 +41,8 @@
 
     <!-- Active Coupons Table -->
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[600px] text-left text-xs">
+        <div class="overflow-x-auto w-full custom-scrollbar">
+            <table class="w-full min-w-[650px] text-left text-xs whitespace-nowrap">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                 <tr>
                     <th class="p-4">Code</th>

@@ -5,25 +5,25 @@
 @section('content')
 <!-- Breadcrumb -->
 <div class="border-b border-borderLight bg-[#edf1f8] text-xs">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-2 text-textMuted font-medium">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-textMuted font-medium overflow-x-auto whitespace-nowrap">
         <a href="{{ route('home') }}" class="hover:text-darkSlate-900 transition-colors">Home</a>
         <span>/</span>
         <span class="text-darkSlate-900 font-bold">E-Bike Rental Policy</span>
     </div>
 </div>
 
-<div class="max-w-[1050px] mx-auto px-6 py-12">
-    <div class="bg-white rounded-3xl border border-borderLight shadow-xs p-8 md:p-12 space-y-10">
+<div class="max-w-[1050px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="bg-white rounded-3xl border border-borderLight shadow-xs p-5 sm:p-8 md:p-12 space-y-8 sm:space-y-10">
         
         <div class="border-b border-borderLight pb-8">
             <span class="bg-brandOrange-50 text-brandOrange-600 text-xs font-bold uppercase px-3.5 py-1.5 rounded-full border border-brandOrange-500/20">
                 Official UK Fleet Rental Rules & Policy
             </span>
-            <h1 class="font-grotesk text-3xl md:text-5xl font-extrabold text-darkSlate-900 mt-3 mb-2 tracking-tight">E-Bike Rental Policy</h1>
+            <h1 class="font-grotesk text-2xl sm:text-4xl md:text-5xl font-extrabold text-darkSlate-900 mt-3 mb-2 tracking-tight">E-Bike Rental Policy</h1>
             <p class="text-xs md:text-sm text-textMuted font-medium">Comprehensive guidelines for weekly e-bike rentals at eb4u UK.</p>
 
             <!-- Quick Summary Badges -->
-            <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="p-3.5 bg-[#f8fafc] rounded-2xl border border-slate-200 text-center">
                     <div class="text-xs text-textMuted font-medium uppercase tracking-wider">Min. Duration</div>
                     <div class="text-sm font-extrabold text-darkSlate-900 mt-0.5">2 Weeks Minimum</div>

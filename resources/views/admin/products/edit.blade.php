@@ -4,12 +4,12 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto bg-white p-4 sm:p-6 md:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
-    <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+    <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
             <h2 class="text-lg font-black text-slate-900">Edit Product</h2>
             <p class="text-xs text-slate-500">Update product specifications, prices, stock, and images.</p>
         </div>
-        <a href="{{ route('admin.products.index') }}" class="px-4 py-2 bg-slate-100 text-slate-700 font-bold text-xs rounded-xl">
+        <a href="{{ route('admin.products.index') }}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl whitespace-nowrap transition-colors">
             &larr; Back to Catalog
         </a>
     </div>
@@ -175,9 +175,9 @@
             <textarea name="description" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-medium">{{ old('description', $product->description) }}</textarea>
         </div>
 
-        <div class="flex justify-end space-x-3 pt-4 border-t border-slate-100">
-            <a href="{{ route('admin.products.index') }}" class="py-3 px-5 bg-slate-100 text-slate-700 font-bold rounded-xl">Cancel</a>
-            <button type="submit" :disabled="priceError !== ''" class="py-3.5 px-7 bg-brandOrange-500 hover:bg-brandOrange-600 disabled:bg-slate-300 text-white font-black rounded-xl shadow-md uppercase">Update Product</button>
+        <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-slate-100">
+            <a href="{{ route('admin.products.index') }}" class="py-3 px-5 bg-slate-100 text-slate-700 font-bold rounded-xl text-center">Cancel</a>
+            <button type="submit" :disabled="priceError !== ''" class="py-3.5 px-7 bg-brandOrange-500 hover:bg-brandOrange-600 disabled:bg-slate-300 text-white font-black rounded-xl shadow-md uppercase text-center">Update Product</button>
         </div>
     </form>
 

@@ -5,8 +5,8 @@
 @section('content')
 <div class="space-y-6 max-w-5xl mx-auto">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[640px] text-left text-xs">
+        <div class="overflow-x-auto w-full custom-scrollbar">
+            <table class="w-full min-w-[650px] text-left text-xs whitespace-nowrap">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                 <tr>
                     <th class="p-4">Customer</th>

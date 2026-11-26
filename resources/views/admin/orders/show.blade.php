@@ -267,8 +267,8 @@
         <!-- Payment History Table -->
         <div class="space-y-3">
             <h4 class="font-grotesk text-xs font-bold uppercase text-darkSlate-900">Transaction & Payment History</h4>
-            <div class="overflow-x-auto rounded-2xl border border-borderLight">
-                <table class="w-full text-left text-xs">
+            <div class="overflow-x-auto w-full custom-scrollbar rounded-2xl border border-borderLight">
+                <table class="w-full text-left text-xs min-w-[650px] whitespace-nowrap">
                     <thead class="bg-[#f5f7fb] text-textMuted uppercase font-bold text-[10px]">
                         <tr>
                             <th class="p-3">Date & Time</th>
@@ -340,9 +340,9 @@
                                     <i class="fa-solid fa-qrcode mr-1"></i> {{ $item->ebikeUnit->ebike_code }} (SN: {{ $item->ebikeUnit->serial_number }})
                                 </span>
                             @else
-                                <form action="{{ route('admin.orders.assign_unit', $item->id) }}" method="POST" class="flex items-center space-x-2">
+                                <form action="{{ route('admin.orders.assign_unit', $item->id) }}" method="POST" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                                     @csrf
-                                    <select name="ebike_unit_id" required class="bg-white border border-borderLight rounded-xl p-2 text-xs font-bold text-darkSlate-900">
+                                    <select name="ebike_unit_id" required class="bg-white border border-borderLight rounded-xl p-2 text-xs font-bold text-darkSlate-900 w-full sm:w-auto">
                                         <option value="">-- Assign Physical E-Bike Unit --</option>
                                         @foreach($availableUnits as $unit)
                                             @if($unit->product_id === $item->product_id)
@@ -350,7 +350,7 @@
                                             @endif
                                         @endforeach
                                     </select>
-                                    <button type="submit" class="py-2 px-3 bg-darkSlate-900 hover:bg-black text-white font-bold rounded-xl text-xs">Assign</button>
+                                    <button type="submit" class="py-2 px-3 bg-darkSlate-900 hover:bg-black text-white font-bold rounded-xl text-xs whitespace-nowrap">Assign</button>
                                 </form>
                             @endif
                         </div>

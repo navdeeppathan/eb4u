@@ -35,7 +35,7 @@
                         </select>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block font-bold text-slate-700 mb-1">Service Type</label>
                             <select name="service_type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-bold">
@@ -52,7 +52,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block font-bold text-slate-700 mb-1">Service Date</label>
                             <input type="date" name="service_date" value="{{ date('Y-m-d') }}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-bold">
@@ -92,7 +92,7 @@
         <i class="fa-solid fa-hand-pointer text-brandOrange-500 animate-pulse"></i>
     </div>
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto w-full">
+        <div class="overflow-x-auto w-full custom-scrollbar">
             <table class="w-full text-left text-xs whitespace-nowrap min-w-[850px]">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                     <tr>

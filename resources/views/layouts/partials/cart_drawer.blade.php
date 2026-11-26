@@ -4,7 +4,7 @@
     <div x-show="isCartOpen" x-transition.opacity @click="isCartOpen = false" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-[999]"></div>
 
     <!-- Drawer Panel Container -->
-    <div class="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10 z-[1000]">
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10 z-[1000]">
         <div x-show="isCartOpen" 
              x-transition:enter="transform transition ease-in-out duration-300"
              x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
@@ -13,17 +13,17 @@
              class="w-screen max-w-full sm:max-w-md bg-slate-50 shadow-2xl flex flex-col justify-between border-l border-darkBlack-800">
 
             <!-- Cart Header (Black & Orange Theme) -->
-            <div class="p-5 border-b border-darkBlack-800 flex items-center justify-between bg-darkBlack-950 text-white">
+            <div class="p-4 sm:p-5 border-b border-darkBlack-800 flex items-center justify-between bg-darkBlack-950 text-white">
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-basket-shopping text-brandOrange-500 text-lg"></i>
                     <h2 class="text-base font-bold text-white">Your Basket</h2>
                     <span class="text-xs bg-brandOrange-500 text-white font-black px-2.5 py-0.5 rounded-full" x-text="cartCount + ' items'"></span>
                 </div>
-                <button @click="isCartOpen = false" class="w-8 h-8 rounded-full bg-darkBlack-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-lg transition-colors">&times;</button>
+                <button @click="isCartOpen = false" class="w-8 h-8 rounded-full bg-darkBlack-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-lg transition-colors" aria-label="Close basket">&times;</button>
             </div>
 
             <!-- Cart Items List -->
-            <div class="flex-grow overflow-y-auto p-4 space-y-3">
+            <div class="flex-grow overflow-y-auto p-3.5 sm:p-4 space-y-3 custom-scrollbar">
                 <template x-if="cartItems.length === 0">
                     <div class="text-center py-16">
                         <i class="fa-solid fa-bicycle text-4xl text-slate-300 mb-3"></i>

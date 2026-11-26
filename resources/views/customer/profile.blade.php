@@ -3,15 +3,15 @@
 @section('title', 'My Profile & Address Book | E-Bike 4 U')
 
 @section('content')
-<div class="bg-slate-900 text-white py-10 border-b border-slate-800">
-    <div class="container mx-auto px-4">
-        <h1 class="text-2xl font-black text-white"><i class="fa-solid fa-user-gear text-emerald-400 mr-2"></i> Account Profile & Address Book</h1>
+<div class="bg-slate-900 text-white py-6 sm:py-10 border-b border-slate-800">
+    <div class="container mx-auto px-4 sm:px-6">
+        <h1 class="text-xl sm:text-2xl font-black text-white"><i class="fa-solid fa-user-gear text-emerald-400 mr-2"></i> Account Profile & Address Book</h1>
     </div>
 </div>
 
-<div class="container mx-auto px-4 py-10 max-w-4xl space-y-8">
+<div class="container mx-auto px-4 sm:px-6 py-6 sm:py-10 max-w-4xl space-y-6 sm:space-y-8">
     <!-- Profile Form -->
-    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100">Personal Information</h3>
 
         <form action="{{ route('customer.profile.update') }}" method="POST" class="space-y-4">
@@ -37,7 +37,7 @@
     </div>
 
     <!-- Address Book -->
-    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+    <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100">UK Saved Addresses</h3>
 
         @foreach($addresses as $addr)

@@ -97,7 +97,7 @@
 
     <!-- Orders Table Container -->
     <div class="bg-white rounded-3xl border border-borderLight shadow-xs overflow-hidden">
-        <div class="overflow-x-auto w-full">
+        <div class="overflow-x-auto w-full custom-scrollbar">
             <table class="w-full text-left text-xs whitespace-nowrap min-w-[1150px]">
                 <thead class="bg-[#f5f7fb] border-b border-borderLight text-textMuted font-bold uppercase text-[10px]">
                     <tr>

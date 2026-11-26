@@ -3,13 +3,13 @@
 @section('title', 'Order #' . $order->order_number . ' Details | E-Bike 4 U')
 
 @section('content')
-<div class="container mx-auto px-4 py-10 max-w-4xl">
-    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl p-8 space-y-8">
+<div class="container mx-auto px-4 sm:px-6 py-6 sm:py-10 max-w-4xl">
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl p-5 sm:p-8 space-y-6 sm:space-y-8">
         
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-6 gap-4">
             <div>
                 <span class="text-xs font-bold text-slate-400 uppercase">UK Official Invoice</span>
-                <h1 class="text-2xl font-black text-slate-900">Order #{{ $order->order_number }}</h1>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900">Order #{{ $order->order_number }}</h1>
                 <p class="text-xs text-slate-500">Placed on {{ $order->created_at->format('d M Y \a\t H:i') }}</p>
             </div>
             <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase border {{ $order->status_badge_class }}">
@@ -19,7 +19,7 @@
 
         <!-- Verification Documents Section -->
         @if($order->proof_of_id_path || $order->proof_of_address_path)
-            <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200/80 space-y-4">
+            <div class="bg-slate-50 p-4 sm:p-6 rounded-3xl border border-slate-200/80 space-y-4">
                 <h3 class="text-xs font-black uppercase text-slate-900 tracking-wider flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-brand-600"></i> Customer Identity & Verification Documents
                 </h3>
@@ -81,7 +81,7 @@
         </div>
 
         <!-- Financial Summary -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900 text-white p-6 rounded-3xl text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900 text-white p-5 sm:p-6 rounded-3xl text-xs">
             <div class="space-y-2">
                 <h4 class="font-black text-slate-300 uppercase tracking-wider text-[10px]">Fulfillment Address</h4>
                 <p class="font-bold text-white">{{ $order->shipping_address['name'] ?? auth()->user()->name }}</p>

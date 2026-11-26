@@ -60,24 +60,24 @@
 
 @section('content')
 
-<div class="bg-slate-50 min-h-screen py-10 md:py-16">
-    <div class="container mx-auto px-6 md:px-12 space-y-12">
+<div class="bg-slate-50 min-h-screen py-8 sm:py-10 md:py-16">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12 space-y-8 sm:space-y-12">
 
         <!-- Breadcrumb Bar -->
-        <nav class="flex items-center space-x-2 text-xs text-slate-500 font-medium">
+        <nav class="flex items-center space-x-2 text-xs text-slate-500 font-medium overflow-x-auto whitespace-nowrap">
             <a href="{{ route('home') }}" class="hover:text-brandOrange-500 transition-colors">Home</a>
             <span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></span>
             <span class="text-slate-900 font-bold">Blog</span>
         </nav>
 
         <!-- Page Hero Banner (Black & Brand Orange) -->
-        <div class="bg-darkBlack-950 text-white rounded-3xl p-8 md:p-12 border border-darkBlack-800 shadow-xl relative overflow-hidden">
+        <div class="bg-darkBlack-950 text-white rounded-3xl p-6 sm:p-8 md:p-12 border border-darkBlack-800 shadow-xl relative overflow-hidden">
             <div class="absolute -right-16 -top-16 w-80 h-80 bg-brandOrange-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="relative z-10 max-w-2xl space-y-4">
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-brandOrange-500/20 text-brandOrange-400 border border-brandOrange-500/30">
                     <i class="fa-solid fa-bolt mr-1.5"></i> EB4U Editorial Hub
                 </span>
-                <h1 class="text-3xl md:text-5xl font-black text-white leading-tight">
+                <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white leading-tight">
                     Electric Bike Insights, <br class="hidden sm:inline">Guides & UK News
                 </h1>
                 <p class="text-sm md:text-base text-slate-400 font-normal leading-relaxed">
@@ -126,7 +126,7 @@
                 </div>
             </div>
         @else
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 @foreach($blogs as $blog)
                     <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
                         

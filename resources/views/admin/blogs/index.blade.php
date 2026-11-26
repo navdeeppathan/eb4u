@@ -50,8 +50,8 @@
 
     <!-- Blogs Table -->
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-700">
+        <div class="overflow-x-auto w-full custom-scrollbar">
+            <table class="w-full text-left text-xs text-slate-700 min-w-[750px]">
                 <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100">
                     <tr>
                         <th class="py-3.5 px-6">Post Details</th>

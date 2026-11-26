@@ -1,16 +1,16 @@
-<footer class="bg-darkBlack-950 text-white/80 pt-16 pb-8 border-t border-darkBlack-800">
-    <div class="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+<footer class="bg-darkBlack-950 text-white/80 pt-12 sm:pt-16 pb-8 border-t border-darkBlack-800">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
         
         <!-- Column 1: Brand & UK Store Info -->
-        <div class="lg:col-span-2 space-y-4">
+        <div class="sm:col-span-2 lg:col-span-2 space-y-4">
             <a href="{{ route('home') }}" class="inline-block">
                 <img src="{{ asset('images/logo.webp') }}" alt="eb4u Logo" class="h-10 sm:h-12 w-auto object-contain bg-white px-3.5 py-1.5 rounded-2xl shadow-md">
             </a>
-            <p class="text-xs text-slate-400 leading-relaxed pr-6 font-normal">
+            <p class="text-xs text-slate-400 leading-relaxed pr-2 sm:pr-6 font-normal">
                 Britain's premier destination for electric bike sales, flexible short-term and monthly e-bike rentals, and certified cycling accessories. Engineered for UK city commuting and countryside adventures.
             </p>
             <div class="space-y-2 text-xs text-slate-300 pt-2 font-medium">
-                <p><i class="fa-solid fa-location-dot text-brandOrange-500 w-5"></i> {{ \App\Models\SystemSetting::get('store_address', 'Near, 103 Inwood Rd, Hounslow TW3 1XA') }}</p>
+                <p class="break-words"><i class="fa-solid fa-location-dot text-brandOrange-500 w-5"></i> {{ \App\Models\SystemSetting::get('store_address', 'Near, 103 Inwood Rd, Hounslow TW3 1XA') }}</p>
                 <p><i class="fa-solid fa-phone text-brandOrange-500 w-5"></i> +44 (0) 20 7946 0912</p>
                 <p><i class="fa-solid fa-envelope text-brandOrange-500 w-5"></i> support@eb4u.co.uk</p>
             </div>
@@ -54,9 +54,9 @@
     </div>
 
     <!-- Copyright & Social -->
-    <div class="container mx-auto px-6 md:px-12 border-t border-darkBlack-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 font-medium">
-        <p>&copy; {{ date('Y') }} eb4u Ltd. Registered in England & Wales. All rights reserved.</p>
-        <div class="flex space-x-4 mt-4 md:mt-0">
+    <div class="container mx-auto px-4 sm:px-6 md:px-12 border-t border-darkBlack-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 font-medium gap-4">
+        <p class="text-center sm:text-left">&copy; {{ date('Y') }} eb4u Ltd. Registered in England & Wales. All rights reserved.</p>
+        <div class="flex space-x-4">
             <a href="https://www.facebook.com/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
             <a href="https://www.instagram.com/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://x.com/eb4u" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange-500 text-lg transition-colors" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>

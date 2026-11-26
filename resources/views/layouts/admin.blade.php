@@ -72,14 +72,23 @@
 
     <style>
         [x-cloak] { display: none !important; }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            min-width: 0;
+        }
         body { font-family: 'Poppins', sans-serif; }
         .swal2-popup { font-family: 'Poppins', sans-serif !important; border-radius: 1.5rem !important; }
         
         /* Responsive Table Custom Horizontal Scrollbar */
+        .custom-scrollbar,
+        .overflow-x-auto {
+            -webkit-overflow-scrolling: touch;
+        }
         .custom-scrollbar::-webkit-scrollbar,
         .overflow-x-auto::-webkit-scrollbar {
-            height: 8px;
-            width: 8px;
+            height: 6px;
+            width: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track,
         .overflow-x-auto::-webkit-scrollbar-track {

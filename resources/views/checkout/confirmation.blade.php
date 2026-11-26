@@ -3,8 +3,8 @@
 @section('title', 'Order Confirmation #' . $order->order_number . ' | E-Bike 4 U')
 
 @section('content')
-<div class="container mx-auto px-4 py-16 max-w-3xl">
-    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl p-8 space-y-8">
+<div class="container mx-auto px-4 py-10 sm:py-16 max-w-3xl">
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl p-5 sm:p-8 space-y-6 sm:space-y-8">
         
         <!-- Header status -->
         <div class="text-center space-y-2 pb-6 border-b border-slate-100">

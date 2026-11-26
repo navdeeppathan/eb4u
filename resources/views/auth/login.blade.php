@@ -3,8 +3,8 @@
 @section('title', 'Sign In | Eb4u')
 
 @section('content')
-<div class="container mx-auto px-6 md:px-12 py-16 max-w-md">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 space-y-6">
+<div class="container mx-auto px-4 sm:px-6 py-10 sm:py-16 max-w-md">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
         
         <div class="text-center space-y-2">
             <a href="{{ route('home') }}" class="inline-block">

@@ -3,19 +3,19 @@
 @section('title', 'My Orders | E-Bike 4 U')
 
 @section('content')
-<div class="bg-slate-900 text-white py-10 border-b border-slate-800">
-    <div class="container mx-auto px-4">
-        <h1 class="text-2xl font-black text-white"><i class="fa-solid fa-box text-emerald-400 mr-2"></i> My Order History</h1>
+<div class="bg-slate-900 text-white py-6 sm:py-10 border-b border-slate-800">
+    <div class="container mx-auto px-4 sm:px-6">
+        <h1 class="text-xl sm:text-2xl font-black text-white"><i class="fa-solid fa-box text-emerald-400 mr-2"></i> My Order History</h1>
     </div>
 </div>
 
-<div class="container mx-auto px-4 py-10 space-y-3">
+<div class="container mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-3">
     <div class="md:hidden flex items-center justify-between text-[10px] text-brandOrange-700 bg-brandOrange-50 px-3.5 py-2 rounded-2xl border border-brandOrange-200 font-bold shadow-xs">
         <span class="flex items-center gap-1.5"><i class="fa-solid fa-arrows-left-right text-brandOrange-500"></i> Scroll table horizontally to view full details</span>
         <i class="fa-solid fa-hand-pointer text-brandOrange-500 animate-pulse"></i>
     </div>
-    <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto w-full">
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto w-full custom-scrollbar">
             <table class="w-full text-left text-xs whitespace-nowrap min-w-[750px]">
                 <thead>
                     <tr class="text-slate-400 uppercase text-[10px] border-b border-slate-100">

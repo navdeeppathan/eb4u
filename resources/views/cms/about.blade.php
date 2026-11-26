@@ -6,7 +6,7 @@
 
 <!-- Breadcrumb -->
 <div class="border-b border-borderLight bg-[#edf1f8] text-xs">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-2 text-textMuted font-medium">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-textMuted font-medium overflow-x-auto whitespace-nowrap">
         <a href="{{ route('home') }}" class="hover:text-darkSlate-900 transition-colors">
             Home
         </a>
@@ -19,12 +19,12 @@
     </div>
 </div>
 
-<div class="max-w-[1100px] mx-auto px-6 py-12">
+<div class="max-w-[1100px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
     <div class="bg-white rounded-3xl border border-borderLight shadow-xs overflow-hidden">
 
         <!-- Hero / Page Header -->
-        <div class="px-8 md:px-12 pt-10 pb-10 border-b border-borderLight">
+        <div class="px-5 sm:px-8 md:px-12 pt-8 sm:pt-10 pb-8 sm:pb-10 border-b border-borderLight">
 
             <div class="max-w-3xl">
 
@@ -32,7 +32,7 @@
                     About eb4u
                 </span>
 
-                <h1 class="font-grotesk text-3xl md:text-5xl font-extrabold text-darkSlate-900 mt-4 mb-4 leading-tight">
+                <h1 class="font-grotesk text-2xl sm:text-4xl md:text-5xl font-extrabold text-darkSlate-900 mt-4 mb-4 leading-tight">
                     Ride More.
                     <span class="text-brandOrange-500">Spend Less.</span>
                     Go Further.
@@ -50,7 +50,7 @@
 
 
         <!-- Introduction -->
-        <div class="px-8 md:px-12 py-10">
+        <div class="px-5 sm:px-8 md:px-12 py-8 sm:py-10">
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
@@ -117,7 +117,7 @@
 
 
         <!-- Why Choose Us -->
-        <div class="bg-[#f8fafc] border-y border-borderLight px-8 md:px-12 py-10">
+        <div class="bg-[#f8fafc] border-y border-borderLight px-5 sm:px-8 md:px-12 py-8 sm:py-10">
 
             <div class="text-center mb-8">
 
@@ -259,12 +259,12 @@
 
 
         <!-- Our Mission -->
-        <div class="px-8 md:px-12 py-10">
+        <div class="px-5 sm:px-8 md:px-12 py-8 sm:py-10">
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                 <!-- Mission -->
-                <div class="bg-darkSlate-900 rounded-3xl p-7 md:p-8 text-white">
+                <div class="bg-darkSlate-900 rounded-3xl p-6 sm:p-7 md:p-8 text-white">
 
                     <span class="text-brandOrange-500 text-xs font-bold uppercase">
                         Our Mission
@@ -292,7 +292,7 @@
 
 
                 <!-- More Than Store -->
-                <div class="p-7 md:p-8 border border-borderLight rounded-3xl">
+                <div class="p-6 sm:p-7 md:p-8 border border-borderLight rounded-3xl">
 
                     <span class="text-brandOrange-500 text-xs font-bold uppercase">
                         Our Approach
@@ -321,7 +321,7 @@
 
 
         <!-- Ride With Confidence -->
-        <div class="px-8 md:px-12 pb-10">
+        <div class="px-5 sm:px-8 md:px-12 pb-8 sm:pb-10">
 
             <div class="relative overflow-hidden bg-[#f5f7fb] rounded-3xl border border-borderLight p-8 md:p-10 text-center">
 

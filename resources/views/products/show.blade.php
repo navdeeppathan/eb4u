@@ -5,7 +5,7 @@
 @section('content')
 <!-- Breadcrumb -->
 <div class="border-b border-borderLight bg-[#edf1f8] text-xs">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-2 text-textMuted font-medium">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-textMuted font-medium overflow-x-auto whitespace-nowrap">
         <a href="{{ route('home') }}" class="hover:text-darkSlate-900">Home</a>
         <span>/</span>
         <a href="{{ route('catalog.index') }}" class="hover:text-darkSlate-900">Products</a>
@@ -14,18 +14,18 @@
     </div>
 </div>
 
-<div class="max-w-[1320px] mx-auto px-6 py-10" x-data="productDetailApp()">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-10" x-data="productDetailApp()">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         
         <!-- Left: Product Image Gallery -->
         <div class="lg:col-span-6 space-y-4">
-            <div class="bg-white p-6 rounded-3xl border border-borderLight shadow-xs relative overflow-hidden aspect-square flex items-center justify-center">
+            <div class="bg-white p-4 sm:p-6 rounded-3xl border border-borderLight shadow-xs relative overflow-hidden aspect-square flex items-center justify-center">
                 <img :src="activeImage" class="max-h-full max-w-full object-contain rounded-2xl transition-all duration-300">
             </div>
 
             <!-- Thumbnail Selector -->
             @if($product->images->count() > 1)
-                <div class="flex space-x-3 overflow-x-auto pb-2">
+                <div class="flex space-x-3 overflow-x-auto custom-scrollbar pb-2">
                     @foreach($product->images as $img)
                         <button @click="activeImage = '{{ asset($img->image_path) }}'" 
                                 :class="activeImage === '{{ asset($img->image_path) }}' ? 'border-brandOrange-500 ring-2 ring-brandOrange-500/20' : 'border-borderLight'"
@@ -116,7 +116,7 @@
                                 <span class="text-[10px] font-black uppercase text-brandOrange-600 bg-brandOrange-50 px-2.5 py-1 rounded-full border border-brandOrange-200">Min 2 Weeks (14 Days)</span>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-[10px] font-bold text-textSec uppercase mb-1">Start Date</label>
                                     <input type="date" x-model="startDate" @change="checkAvailability()" class="w-full text-xs bg-white border border-borderLight rounded-xl p-2.5 font-semibold text-darkSlate-900">
@@ -179,11 +179,11 @@
                         </div>
                         <p class="text-xs text-textSec font-medium"><i class="fa-solid fa-check text-brandOrange-500 mr-1"></i> In Stock ({{ $product->stock_quantity }} available) | Free UK Shipping</p>
 
-                        <div class="flex gap-3">
+                        <div class="flex flex-col sm:flex-row gap-3">
                             <button @click="addToCart({{ $product->id }}, 'purchase')" class="flex-1 py-3.5 bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-brandOrange-500/20 transition-all flex items-center justify-center">
                                 <i class="fa-solid fa-basket-shopping mr-2"></i> Add to Basket
                             </button>
-                            <button @click="toggleWishlist({{ $product->id }})" class="p-3.5 bg-[#f5f7fb] hover:bg-rose-50 text-textSec hover:text-rose-600 rounded-xl transition-colors">
+                            <button @click="toggleWishlist({{ $product->id }})" class="p-3.5 bg-[#f5f7fb] hover:bg-rose-50 text-textSec hover:text-rose-600 rounded-xl transition-colors flex items-center justify-center">
                                 <i class="fa-regular fa-heart text-lg"></i>
                             </button>
                         </div>
